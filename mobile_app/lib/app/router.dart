@@ -3,8 +3,10 @@ import 'package:go_router/go_router.dart';
 
 import '../features/auth/presentation/login_screen.dart';
 import '../features/auth/presentation/register_screen.dart';
-import '../features/home/home_screen.dart';
+import '../features/discovery/presentation/discovery_screen.dart';
+import '../features/discovery/presentation/track_detail_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
+import '../features/singer/singer_profile_screen.dart';
 import '../features/splash/splash_screen.dart';
 
 class AppRoutes {
@@ -15,31 +17,27 @@ class AppRoutes {
   static const login = '/login';
   static const register = '/register';
   static const home = '/home';
+
+  static String trackPath(String id) => '/track/$id';
+  static String singerPath(String userId) => '/singer/$userId';
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: AppRoutes.splash,
     routes: [
+      GoRoute(path: AppRoutes.splash, builder: (_, __) => const SplashScreen()),
+      GoRoute(path: AppRoutes.onboarding, builder: (_, __) => const OnboardingScreen()),
+      GoRoute(path: AppRoutes.login, builder: (_, __) => const LoginScreen()),
+      GoRoute(path: AppRoutes.register, builder: (_, __) => const RegisterScreen()),
+      GoRoute(path: AppRoutes.home, builder: (_, __) => const DiscoveryScreen()),
       GoRoute(
-        path: AppRoutes.splash,
-        builder: (context, state) => const SplashScreen(),
+        path: '/track/:id',
+        builder: (_, state) => TrackDetailScreen(trackId: state.pathParameters['id']!),
       ),
       GoRoute(
-        path: AppRoutes.onboarding,
-        builder: (context, state) => const OnboardingScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.login,
-        builder: (context, state) => const LoginScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.register,
-        builder: (context, state) => const RegisterScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.home,
-        builder: (context, state) => const HomeScreen(),
+        path: '/singer/:id',
+        builder: (_, state) => SingerProfileScreen(singerId: state.pathParameters['id']!),
       ),
     ],
   );
