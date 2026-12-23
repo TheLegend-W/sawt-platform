@@ -1,18 +1,31 @@
 # Phase Status
 
-Last update: phases 2 and 3 backend source written on branch `phase-0-1-foundation`. Nothing here has been applied to a live Supabase project, compiled, or tested.
+Branch: `phase-0-1-foundation`. Nothing below has been compiled, run, or applied to a live project. Each phase lists what has to run before it can be called done.
 
-| Phase | Status | What is done | What is missing |
-|-------|--------|--------------|-----------------|
-| 0 Decisions | Done | DECISIONS.md, README corrected | none |
-| 1 Foundation (Flutter) | Source written, not compiled | Router, theme, Arabic-first i18n with RTL/LTR, placeholder screens, env config | `flutter create` for android/ios; `pub get` and `analyze` not run; Supabase Auth wiring for login/register; email verification and password recovery screens; Arabic font |
-| 2 Database and RLS | Source written, not applied | Full schema from spec section 12, free limit (5, per-singer override) enforced in DB, duplicate protection, counters, notifications, RLS, column grants, admin RPCs | `supabase db push` not run; no pgTAP tests; seed categories are placeholders to review |
-| 3 Audio and R2 | Source written, not deployed | Presigned upload/GET/HEAD/DELETE for R2, upload authorization, size/type/hash checks, playback behind RLS, delete for unpublished | Magic-byte validation; live R2 test; rate limiting; the mobile recording and upload UI |
-| 4 Discovery and interactions | Not started (UI) | Database side ready (likes, comments, replies, follows, saves, blocks, reports) | Flutter screens, feed pagination, search, the "new talents" ranking |
-| 5 Admin web (Flutter Web, separate project) | Not started | Admin RPCs ready | Whole project |
-| 6 Moderation, notifications, analytics | Partly on backend | Queue, admin_actions, notifications written by triggers | Admin UI, in-app notifications screen, analytics views |
-| 7 Testing and deployment | Not started | | Tests for limit, RLS and R2 signing; CI; deployment docs |
+| Phase | Status | Source written | Must run before "done" |
+|-------|--------|----------------|------------------------|
+| 0 Decisions | Done | DECISIONS.md, README | none |
+| 1 Foundation | Source written | Router, theme, Arabic-first i18n, login and register wired to Supabase, validators | `flutter create` for android and ios, `flutter pub get`, `flutter analyze`, `flutter test` |
+| 2 Database and RLS | Source written | Migrations 0001 to 0003, RLS, column grants, admin RPCs | `supabase db push`; `supabase/tests/limits_test.sql` in a local transaction |
+| 3 Audio and R2 | Source written | Four Edge Functions, SigV4 presigning | Deploy; upload, playback and delete against a real R2 bucket |
+| 4 Discovery and interactions | Source written | Feed with pagination and search, recent and popular sort, track detail with player, like, save, comments, report, follow, block, singer profile | Run the app against a backend; test RLS visibility with two accounts; widget tests for feed and detail |
+| 5 Admin web | Source written | Separate Flutter Web project, auth gate, 7 sections, Arabic and English | Run `flutter run -d chrome`; verify each admin action against the RPCs; confirm a non-admin is refused at both UI and RLS |
+| 6 Moderation, notifications, analytics | Partly | Queue, admin_actions, notification triggers, reports page, audit page | In-app notifications screen; analytics views; push notifications are not started |
+| 7 Testing and deployment | Not done | Unit tests for query and validation helpers; SQL limit test | Widget and integration tests; CI; magic-byte audio validation; rate limiting; deployment runbook |
 
-## Decisions to confirm before deployment
-- Seed categories in 0001 are a starting list and should be reviewed.
-- R2 bucket name is set in secrets as `sawt-private-audio` in the README example.
+## Known gaps, not hidden
+- Audio files are only checked by declared MIME type, size and HEAD length. Content is not inspected.
+- No rate limiting on upload, comment or report endpoints.
+- Feed pagination uses offset, not keyset. Fine for early volume, to revisit.
+- "Featured singers", "recommended singers" and "new talents" ranking are not implemented. Feed ranking is recent or likes only.
+- Background audio playback is not configured yet (needs audio session setup per platform).
+- Password recovery screens are not written.
+- Notifications list screen in the app is not written.
+- Admin web has no featured-singers control; the schema has no field for it yet.
+- The count API calls in the admin app (`count(CountOption.exact)`) and `isFilter` need checking against the supabase_flutter version actually resolved.
+- `intl: any` in the mobile pubspec must be pinned to whatever `flutter_localizations` requires.
+
+## Tests status
+- Pure-logic Dart tests (query sanitizing, UUID filter, email/username/password validators): written, not executed here.
+- SQL limit and duplicate test: written, not executed here.
+- No widget or integration tests yet.

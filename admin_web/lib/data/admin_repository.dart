@@ -21,18 +21,15 @@ class AdminRepository {
   }
 
   Future<Map<String, int>> overview() async {
-    Future<int> count(String table, void Function(dynamic q) apply) async {
-      final q = _c.from(table).select('id');
-      apply(q);
-      final res = await q.count(CountOption.exact);
-      return res.count;
-    }
-
+    final pending = await _c.from('audio_tracks').select('id').eq('status', 'pending_review').count(CountOption.exact);
+    final approved = await _c.from('audio_tracks').select('id').eq('status', 'approved').count(CountOption.exact);
+    final users = await _c.from('profiles').select('id').count(CountOption.exact);
+    final openReports = await _c.from('track_reports').select('id').eq('status', 'open').count(CountOption.exact);
     return {
-      'pending': await count('audio_tracks', (q) => (q as PostgrestFilterBuilder).eq('status', 'pending_review')),
-      'approved': await count('audio_tracks', (q) => (q as PostgrestFilterBuilder).eq('status', 'approved')),
-      'users': await count('profiles', (_) {}),
-      'openReports': await count('track_reports', (q) => (q as PostgrestFilterBuilder).eq('status', 'open')),
+      'pending': pending.count,
+      'approved': approved.count,
+      'users': users.count,
+      'openReports': openReports.count,
     };
   }
 
