@@ -67,13 +67,16 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     if (!n.isRead) {
       try {
         await _repo.markRead(n.id);
-        if (mounted) setState(() => _items[_items.indexWhere((x) => x.id == n.id)] = NotificationItem(
-              id: n.id,
-              type: n.type,
-              payload: n.payload,
-              createdAt: n.createdAt,
-              readAt: DateTime.now(),
-            ));
+        final index = _items.indexWhere((x) => x.id == n.id);
+        if (mounted && index >= 0) {
+          setState(() => _items[index] = NotificationItem(
+                id: n.id,
+                type: n.type,
+                payload: n.payload,
+                createdAt: n.createdAt,
+                readAt: DateTime.now(),
+              ));
+        }
       } catch (_) {}
     }
     final trackId = n.payload['track_id'] as String?;

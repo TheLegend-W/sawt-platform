@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -18,14 +20,21 @@ class AuthGate extends StatefulWidget {
 class _AuthGateState extends State<AuthGate> {
   bool? _isAdmin;
   bool _checking = false;
+  StreamSubscription<AuthState>? _authSub;
 
   @override
   void initState() {
     super.initState();
     if (Env.isConfigured) {
-      Supabase.instance.client.auth.onAuthStateChange.listen((_) => _check());
+      _authSub = Supabase.instance.client.auth.onAuthStateChange.listen((_) => _check());
       _check();
     }
+  }
+
+  @override
+  void dispose() {
+    _authSub?.cancel();
+    super.dispose();
   }
 
   Future<void> _check() async {
