@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../app/router.dart';
@@ -77,7 +78,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     }
     final trackId = n.payload['track_id'] as String?;
     if (trackId != null && mounted) {
-      Navigator.of(context).pushNamed(AppRoutes.trackPath(trackId));
+      context.push(AppRoutes.trackPath(trackId));
     }
   }
 
