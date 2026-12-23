@@ -1,5 +1,7 @@
 # sawt-platform
-AI-powered singing talent discovery platform – Arabic &amp; English.
+Singing talent discovery platform – Arabic & English.
+
+Note: AI is not used to evaluate singing talent in version 1 (see section 10 below).
 # SAWT | صوت
 ## COMPLETE APPLICATION DEVELOPMENT MASTER PROMPT
 
