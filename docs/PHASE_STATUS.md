@@ -10,7 +10,7 @@ Branch: `phase-0-1-foundation`. Nothing below has been compiled, run, or applied
 | 3 Audio and R2 | Source written | Four Edge Functions, SigV4 presigning | Deploy; upload, playback and delete against a real R2 bucket |
 | 4 Discovery and interactions | Source written | Feed with pagination and search, recent and popular sort, track detail with player, like, save, comments, report, follow, block, singer profile | Run the app against a backend; test RLS visibility with two accounts; widget tests for feed and detail |
 | 5 Admin web | Source written | Separate Flutter Web project, auth gate, 7 sections, Arabic and English | Run `flutter run -d chrome`; verify each admin action against the RPCs; confirm a non-admin is refused at both UI and RLS |
-| 6 Moderation, notifications, analytics | Partly | Queue, admin_actions, notification triggers, reports page, audit page | In-app notifications screen; analytics views; push notifications are not started |
+| 6 Moderation, notifications, analytics | Source written | Queue, admin_actions, notification triggers, in-app notifications screen with unread badge, reports and audit pages, admin analytics (migration 0004 `admin_stats`) | Push notifications not started; analytics are simple counts, no charts |
 | 7 Testing and deployment | Not done | Unit tests for query and validation helpers; SQL limit test | Widget and integration tests; CI; magic-byte audio validation; rate limiting; deployment runbook |
 
 ## Known gaps, not hidden

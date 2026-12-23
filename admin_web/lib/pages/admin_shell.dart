@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../i18n.dart';
+import 'analytics_page.dart';
 import 'audit_page.dart';
 import 'categories_page.dart';
 import 'overview_page.dart';
@@ -27,6 +28,7 @@ class _AdminShellState extends State<AdminShell> {
     _Section('categories', Icons.category_outlined, CategoriesPage()),
     _Section('reports', Icons.flag_outlined, ReportsPage()),
     _Section('settings', Icons.settings_outlined, SettingsPage()),
+    _Section('analytics', Icons.insights_outlined, AnalyticsPage()),
     _Section('audit', Icons.history, AuditPage()),
   ];
 

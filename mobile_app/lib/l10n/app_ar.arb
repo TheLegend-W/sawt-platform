@@ -69,5 +69,14 @@
   "singerProfile": "ملف المطرب",
   "signOutFailed": "تعذّر تسجيل الخروج",
   "homeTitle": "اكتشف",
-  "languageToggle": "اللغة"
+  "languageToggle": "اللغة",
+  "notifications": "الإشعارات",
+  "noNotifications": "لا توجد إشعارات بعد",
+  "notifLike": "أعجب شخص بتسجيلك",
+  "notifComment": "تعليق جديد على تسجيلك",
+  "notifFollow": "بدأ شخص بمتابعتك",
+  "notifTrackApproved": "تم اعتماد تسجيلك ونشره",
+  "notifTrackRejected": "لم يُعتمد تسجيلك",
+  "notifTrackHidden": "تم إخفاء أحد تسجيلاتك من فريق الإدارة",
+  "notifGeneric": "لديك إشعار جديد"
 }

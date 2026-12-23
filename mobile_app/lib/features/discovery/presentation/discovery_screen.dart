@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../app/router.dart';
 import '../../../core/config/env.dart';
+import '../../notifications/data/notifications_repository.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/models.dart';
 import 'providers.dart';
@@ -103,6 +104,7 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
       appBar: AppBar(
         title: Text(t.homeTitle),
         actions: [
+          _NotificationBell(onOpen: () => context.push(AppRoutes.notifications)),
           IconButton(icon: const Icon(Icons.logout), tooltip: t.logout, onPressed: _signOut),
         ],
       ),
@@ -183,6 +185,32 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
           return const SizedBox(height: 24);
         },
       ),
+    );
+  }
+}
+
+class _NotificationBell extends StatelessWidget {
+  const _NotificationBell({required this.onOpen});
+
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+    return FutureBuilder<int>(
+      future: NotificationsRepository(Supabase.instance.client).unreadCount(),
+      builder: (context, snap) {
+        final n = snap.data ?? 0;
+        return IconButton(
+          tooltip: t.notifications,
+          onPressed: onOpen,
+          icon: Badge(
+            isLabelVisible: n > 0,
+            label: Text(n > 99 ? '99+' : '$n'),
+            child: const Icon(Icons.notifications_outlined),
+          ),
+        );
+      },
     );
   }
 }

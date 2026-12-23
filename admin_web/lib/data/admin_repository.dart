@@ -134,4 +134,9 @@ class AdminRepository {
         .limit(100);
     return (rows as List).cast<Map<String, dynamic>>();
   }
+
+  Future<Map<String, dynamic>> stats({int days = 7}) async {
+    final res = await _c.rpc('admin_stats', params: {'p_days': days});
+    return (res as Map).cast<String, dynamic>();
+  }
 }

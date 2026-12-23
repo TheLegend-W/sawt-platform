@@ -69,5 +69,14 @@
   "singerProfile": "Singer profile",
   "signOutFailed": "Could not log out",
   "homeTitle": "Discover",
-  "languageToggle": "Language"
+  "languageToggle": "Language",
+  "notifications": "Notifications",
+  "noNotifications": "No notifications yet",
+  "notifLike": "Someone liked your recording",
+  "notifComment": "New comment on your recording",
+  "notifFollow": "Someone started following you",
+  "notifTrackApproved": "Your recording was approved and is now public",
+  "notifTrackRejected": "Your recording was not approved",
+  "notifTrackHidden": "One of your recordings was hidden by the team",
+  "notifGeneric": "You have a new notification"
 }

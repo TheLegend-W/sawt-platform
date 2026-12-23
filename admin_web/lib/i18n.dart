@@ -50,6 +50,14 @@ const _strings = <String, List<String>>{
   'failed': ['تعذّر تنفيذ العملية', 'Action failed'],
   'done': ['تم', 'Done'],
   'retry': ['إعادة المحاولة', 'Retry'],
+  'analytics': ['التحليلات', 'Analytics'],
+  'lastDays': ['آخر 7 أيام', 'Last 7 days'],
+  'newUsers': ['مستخدمون جدد', 'New users'],
+  'submissions': ['تسجيلات مرسلة', 'Submissions'],
+  'approvals': ['اعتمادات', 'Approvals'],
+  'rejections': ['رفض', 'Rejections'],
+  'plays': ['مرات الاستماع', 'Plays'],
+  'topTracks': ['أكثر التسجيلات استماعًا', 'Top recordings'],
 };
 
 String tr(String key) {
