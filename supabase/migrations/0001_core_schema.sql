@@ -18,12 +18,13 @@ begin
 end $$;
 
 create or replace function public.is_admin() returns boolean
-language sql stable security definer set search_path = public as $$
-  select exists (
+language plpgsql stable security definer set search_path = public as $$
+begin
+  return exists (
     select 1 from public.user_roles r
     where r.user_id = auth.uid() and r.role = 'admin'
   );
-$$;
+end $$;
 
 -- ---------------------------------------------------------------- settings
 create table public.platform_settings (
