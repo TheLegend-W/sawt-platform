@@ -1,0 +1,42 @@
+# SAWT | صوت - CI on GitHub's Linux runners.
+# Runs analyze and tests for both Flutter projects. Linux runners are not blocked by the
+# Windows Application Control policy that stops `flutter test` on the local machine.
+name: CI
+
+on:
+  push:
+    branches: [main, phase-0-1-foundation]
+  pull_request:
+
+jobs:
+  mobile:
+    name: Mobile app (analyze + test)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile_app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - run: flutter test
+
+  admin:
+    name: Admin web (analyze + test)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: admin_web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - run: flutter test
