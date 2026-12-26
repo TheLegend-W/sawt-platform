@@ -36,7 +36,11 @@ Step 'git state' {
 }
 
 Step 'supabase migrations (remote)' {
-  supabase migration list --remote
+  if (-not $env:SUPABASE_PROJECT_REF) {
+    'SKIPPED: set $env:SUPABASE_PROJECT_REF to your project ref, then run again.'
+  } else {
+    supabase migration list "--remote=$env:SUPABASE_PROJECT_REF"
+  }
 }
 
 Step 'mobile: platform folders' {

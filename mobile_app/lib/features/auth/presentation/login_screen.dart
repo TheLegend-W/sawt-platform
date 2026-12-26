@@ -29,7 +29,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _submit() async {
-    final t = AppLocalizations.of(context)!;
+    final t = AppLocalizations.of(context);
     if (!_formKey.currentState!.validate()) return;
     setState(() => _busy = true);
     try {
@@ -45,7 +45,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context)!;
+    final t = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(t.login)),
       body: Form(

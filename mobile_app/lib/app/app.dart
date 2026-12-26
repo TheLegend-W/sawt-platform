@@ -17,7 +17,7 @@ class SawtApp extends ConsumerWidget {
 
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
-      onGenerateTitle: (context) => AppLocalizations.of(context)!.appName,
+      onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       theme: SawtTheme.dark(),
       locale: locale,
       supportedLocales: const [Locale('ar'), Locale('en')],

@@ -1,0 +1,5 @@
+verify-log.txt
+supabase/.temp/
+supabase/supabase/
+.idea/
+*.iml
