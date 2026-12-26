@@ -1,10 +1,9 @@
 -- SAWT | صوت - database checks for the track limit and duplicate protection.
--- Run against a LOCAL Supabase database inside a transaction, then roll back:
---   supabase db reset
---   psql "$LOCAL_DB_URL" -v ON_ERROR_STOP=1 -c "begin;" -f supabase/tests/limits_test.sql -c "rollback;"
--- If inserting into auth.users fails because of required columns in your Supabase
--- version, add those columns here. The test itself does not change.
--- Any failed check raises an exception, which stops the run with ON_ERROR_STOP=1.
+-- The whole script runs inside one transaction and ends with ROLLBACK, so it
+-- leaves no rows behind, even when run against production in the SQL Editor.
+-- Any failed check raises an exception and stops the script.
+
+begin;
 
 do $$
 declare
@@ -68,3 +67,5 @@ begin
 
   raise notice 'limits_test: all checks passed';
 end $$;
+
+rollback;
