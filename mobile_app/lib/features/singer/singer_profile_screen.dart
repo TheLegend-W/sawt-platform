@@ -48,7 +48,7 @@ class _SingerProfileScreenState extends ConsumerState<SingerProfileScreen> {
   }
 
   Future<void> _toggleFollow() async {
-    final t = AppLocalizations.of(context)!;
+    final t = AppLocalizations.of(context);
     final repo = ref.read(discoveryRepositoryProvider);
     try {
       await repo.setFollowing(widget.singerId, !_following);
@@ -68,7 +68,7 @@ class _SingerProfileScreenState extends ConsumerState<SingerProfileScreen> {
   }
 
   Future<void> _block() async {
-    final t = AppLocalizations.of(context)!;
+    final t = AppLocalizations.of(context);
     try {
       await ref.read(discoveryRepositoryProvider).blockUser(widget.singerId);
       if (!mounted) return;
@@ -81,7 +81,7 @@ class _SingerProfileScreenState extends ConsumerState<SingerProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context)!;
+    final t = AppLocalizations.of(context);
     final singer = _singer;
     return Scaffold(
       appBar: AppBar(

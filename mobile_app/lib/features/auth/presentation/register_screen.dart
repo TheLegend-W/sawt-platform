@@ -34,7 +34,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   Future<void> _submit() async {
-    final t = AppLocalizations.of(context)!;
+    final t = AppLocalizations.of(context);
     if (!_formKey.currentState!.validate()) return;
     setState(() => _busy = true);
     try {
@@ -64,7 +64,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context)!;
+    final t = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(t.register)),
       body: Form(
@@ -104,7 +104,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             ),
             const SizedBox(height: 16),
             DropdownButtonFormField<String>(
-              value: _userType,
+              initialValue: _userType,
               decoration: InputDecoration(labelText: t.userTypeLabel),
               items: [
                 DropdownMenuItem(value: 'listener', child: Text(t.userTypeListener)),

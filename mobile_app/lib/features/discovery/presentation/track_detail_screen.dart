@@ -69,7 +69,7 @@ class _TrackDetailScreenState extends ConsumerState<TrackDetailScreen> {
   }
 
   Future<void> _toggleLike() async {
-    final t = AppLocalizations.of(context)!;
+    final t = AppLocalizations.of(context);
     try {
       await ref.read(discoveryRepositoryProvider).setLiked(widget.trackId, !_liked);
       final track = await ref.read(discoveryRepositoryProvider).fetchTrack(widget.trackId);
@@ -80,7 +80,7 @@ class _TrackDetailScreenState extends ConsumerState<TrackDetailScreen> {
   }
 
   Future<void> _toggleSave() async {
-    final t = AppLocalizations.of(context)!;
+    final t = AppLocalizations.of(context);
     try {
       await ref.read(discoveryRepositoryProvider).setSaved(widget.trackId, !_saved);
       if (mounted) setState(() => _saved = !_saved);
@@ -90,7 +90,7 @@ class _TrackDetailScreenState extends ConsumerState<TrackDetailScreen> {
   }
 
   Future<void> _postComment() async {
-    final t = AppLocalizations.of(context)!;
+    final t = AppLocalizations.of(context);
     final body = _commentCtrl.text.trim();
     if (body.isEmpty || body.length > 1000) return;
     try {
@@ -104,7 +104,7 @@ class _TrackDetailScreenState extends ConsumerState<TrackDetailScreen> {
   }
 
   Future<void> _report() async {
-    final t = AppLocalizations.of(context)!;
+    final t = AppLocalizations.of(context);
     final reasons = {
       'inappropriate': t.reasonInappropriate,
       'spam': t.reasonSpam,
@@ -132,7 +132,7 @@ class _TrackDetailScreenState extends ConsumerState<TrackDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context)!;
+    final t = AppLocalizations.of(context);
     final track = _track;
     return Scaffold(
       appBar: AppBar(
@@ -205,7 +205,7 @@ class _PlayerControls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context)!;
+    final t = AppLocalizations.of(context);
     return StreamBuilder<PlayerState>(
       stream: player.playerStateStream,
       builder: (context, snap) {

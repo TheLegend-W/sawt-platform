@@ -7,6 +7,7 @@ import '../../../app/router.dart';
 import '../../../core/config/env.dart';
 import '../../notifications/data/notifications_repository.dart';
 import '../../../l10n/app_localizations.dart';
+import '../data/discovery_repository.dart';
 import '../domain/models.dart';
 import 'providers.dart';
 import 'track_tile.dart';
@@ -83,7 +84,7 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
   }
 
   Future<void> _signOut() async {
-    final t = AppLocalizations.of(context)!;
+    final t = AppLocalizations.of(context);
     try {
       await Supabase.instance.client.auth.signOut();
       if (mounted) context.go(AppRoutes.login);
@@ -94,7 +95,7 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context)!;
+    final t = AppLocalizations.of(context);
     if (!Env.isConfigured) {
       return Scaffold(body: Center(child: Padding(
         padding: const EdgeInsets.all(24), child: Text(t.configMissing, textAlign: TextAlign.center))));
@@ -196,7 +197,7 @@ class _NotificationBell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context)!;
+    final t = AppLocalizations.of(context);
     return FutureBuilder<int>(
       future: NotificationsRepository(Supabase.instance.client).unreadCount(),
       builder: (context, snap) {
